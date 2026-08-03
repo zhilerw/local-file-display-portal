@@ -1,0 +1,86 @@
+本地文件展示门户 - 未上传文件目录
+版本：1.0.0
+
+手动上传 GitHub 源码仓库时，请不要上传以下文件或文件夹。
+
+一、本地依赖、缓存、构建产物
+
+node_modules
+原因：npm 依赖目录，体积很大，别人下载项目后可通过 npm install 重新生成。
+
+.next
+原因：Next.js 开发/构建缓存，可重新生成。
+
+dist
+原因：构建输出目录，可通过 npm run build 或 npm test 重新生成。
+
+.npm-cache
+原因：本机 npm 缓存，不属于项目源码。
+
+.wrangler
+原因：Cloudflare Wrangler 本地缓存/状态，不属于项目源码。
+
+tsconfig.tsbuildinfo
+原因：TypeScript 增量编译缓存，可重新生成。
+
+next-env.d.ts
+原因：Next.js 自动生成类型文件，可重新生成。
+
+二、本地运行日志和管理器状态
+
+.portal-manager
+原因：桌面管理器的本地设置和日志，只对当前电脑有效。
+
+.dev-server.err.log
+原因：本地开发服务错误日志。
+
+.dev-server.out.log
+原因：本地开发服务输出日志。
+
+三、本地文件索引
+
+public/file-index.json
+原因：包含你的本地文件路径、文件名、目录结构和文件统计信息，不适合上传到公开仓库。启动或刷新门户时会自动生成。
+
+public/file-index-state.json
+原因：包含当前索引状态和本地源目录信息，不适合上传到公开仓库。启动或刷新门户时会自动生成。
+
+四、Codex/OpenAI 工作环境文件
+
+.openai
+原因：Codex/OpenAI 工作环境配置，不属于项目源码。
+
+.agents
+原因：Codex/代理工作环境文件，不属于项目源码。
+
+.codex
+原因：Codex 本地工作配置，不属于项目源码。
+
+五、已编译的桌面程序
+
+Local File Display Portal Manager.exe
+原因：这是桌面管理器的编译结果。源码仓库建议上传 manager 文件夹中的源码，不直接上传 exe。若要给别人直接下载使用，建议在 GitHub Releases 中单独上传此 exe。
+
+FILE Portal Manager.exe
+原因：旧名称的桌面管理器编译结果，不建议上传。
+
+本地文件展示门户 管理器.exe
+原因：中文文件名版本的桌面管理器编译结果，不建议上传到源码区。
+
+六、上传 public 文件夹时请特别注意
+
+public 文件夹可以上传，但只上传以下资源文件：
+
+public/favicon.svg
+public/file.svg
+public/globe.svg
+public/og.png
+public/window.svg
+
+不要上传：
+
+public/file-index.json
+public/file-index-state.json
+
+简短原则：
+源码、配置、README、图片资源可以上传；依赖、缓存、日志、本地索引、编译产物不要上传。
